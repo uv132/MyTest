@@ -22,7 +22,7 @@
                     .WithMany(sc => sc.Students)
                     .HasForeignKey(s => s.SchoolId);
             }
-
-        }
+        public DbSet<Review> Reviews { get; set; }
+    }
 }
 

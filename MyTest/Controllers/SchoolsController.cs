@@ -19,15 +19,15 @@ public class SchoolsController : Controller
     }
 
     // GET: SCHOOLS/Details/5
-    public async Task<IActionResult> Details(int? schoolid)
+    public async Task<IActionResult> Details(int? id)
     {
-        if (schoolid == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var school = await _context.School
-            .FirstOrDefaultAsync(m => m.SchoolId == schoolid);
+            .FirstOrDefaultAsync(m => m.SchoolId == id);
         if (school == null)
         {
             return NotFound();
@@ -77,14 +77,14 @@ public class SchoolsController : Controller
     }
 
     // GET: SCHOOLS/Edit/5
-    public async Task<IActionResult> Edit(int? schoolid)
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (schoolid == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var school = await _context.School.FindAsync(schoolid);
+        var school = await _context.School.FindAsync(id);
         if (school == null)
         {
             return NotFound();
