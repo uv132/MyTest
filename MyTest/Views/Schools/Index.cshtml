@@ -1,10 +1,10 @@
 @model IEnumerable<MyTest.Models.School>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Schools";
 }
 
-<h1>Index</h1>
+<h1>Schools</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
@@ -19,7 +19,7 @@
                 @Html.DisplayNameFor(model => model.city)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Students)
+                @Html.DisplayNameFor(model => model.SchoolId)
             </th>
             <th></th>
         </tr>
@@ -34,7 +34,7 @@
                 @Html.DisplayFor(model => item.city)
             </td>
             <td>
-                @Html.DisplayFor(model => item.Students)
+                @Html.DisplayFor(model => item.SchoolId)
             </td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.SchoolId">Edit</a> |

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<MyTest.Models.Review>
+
+@{
+    ViewData["Title"] = "Reviews";
+}
+
+<h2>Reviews List</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="success-message">
+        @TempData["Message"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Review</a>
+</p>
+
+<form asp-action="Index" method="get" class="mb-4 p-3 border rounded bg-light">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Search Reviews</label>
+            <input type="text" name="searchreviews" value="@ViewBag.Searchreviews" class="form-control" placeholder="Content, student, or school..." />
+        </div>
+        
+        <div class="col-md-3">
+            <label class="form-label">From Date</label>
+            <input type="text" name="fromDate" value="@ViewBag.FromDate" class="form-control" placeholder="yyyy-mm-dd" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">To Date</label>
+            <input type="text" name="toDate" value="@ViewBag.ToDate" class="form-control" placeholder="yyyy-mm-dd" />
+        </div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.SchoolId)</th>
+            <th>@Html.DisplayNameFor(model => model.StudentId)</th>
+            <th>@Html.DisplayNameFor(model => model.Content)</th>
+            <th>@Html.DisplayNameFor(model => model.Score)</th>
+            <th>@Html.DisplayNameFor(model => model.VisitDate)</th>
+            <th>@Html.DisplayNameFor(model => model.IsRecommended)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(item.School != null ? item.School.SchoolName : "")</td>
+                <td>@(item.Student != null ? item.Student.FirstName + " " + item.Student.LastName : "")</td>
+                <td>@item.Content</td>
+                <td>@item.Score</td>
+                <td>@item.VisitDate.ToShortDateString()</td>
+                <td>@(item.IsRecommended ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

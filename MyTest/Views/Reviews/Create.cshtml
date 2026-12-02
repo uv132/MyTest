@@ -1,41 +1,61 @@
 ﻿@model MyTest.Models.Review
 
-<h2>הוספת ביקורת חדשה</h2>
+@{
+    ViewData["Title"] = "Create Review";
+}
 
-<form asp-action="Create" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<h2>Create New Review</h2>
 
-    <div class="form-group mb-3">
-        <label asp-for="Score" class="control-label"></label>
-        <input asp-for="Score" class="form-control" type="number" min="1" max="5" />
-        <span asp-validation-for="Score" class="text-danger"></span>
-    </div>
+<div class="review-form">
+    <form asp-action="Create" method="get" class="mb-3">
+        <label asp-for="SchoolId" class="form-label"></label>
+        <div class="d-flex gap-2">
+            <select name="schoolId" class="form-control" asp-items="ViewBag.SchoolId">
+                <option value="">-- Select School --</option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary">Filter Students</button>
+        </div>
+    </form>
 
-    <div class="form-group mb-3">
-        <label asp-for="Content" class="control-label"></label>
-        <textarea asp-for="Content" class="form-control" rows="4"></textarea>
-        <span asp-validation-for="Content" class="text-danger"></span>
-    </div>
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="SchoolId" />
 
-    <div class="form-group mb-3">
-        <label asp-for="VisitDate" class="control-label"></label>
-        <input asp-for="VisitDate" class="form-control" type="date" />
-        <span asp-validation-for="VisitDate" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="StudentId" class="form-label"></label>
+            <select asp-for="StudentId" class="form-control" asp-items="ViewBag.StudentId">
+                <option value="">-- Select Student --</option>
+            </select>
+            <span asp-validation-for="StudentId" class="field-validation-error"></span>
+        </div>
 
-    <div class="form-group form-check mb-3">
-        <input asp-for="IsRecommended" class="form-check-input" />
-        <label asp-for="IsRecommended" class="form-check-label"></label>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Score" class="form-label"></label>
+            <input asp-for="Score" class="form-control" type="number" min="1" max="5" />
+            <span asp-validation-for="Score" class="field-validation-error"></span>
+        </div>
 
-    <div class="form-group mb-3">
-        <label asp-for="StudentId" class="control-label">Student ID</label>
-        <input asp-for="StudentId" class="form-control" type="number" />
-        <span asp-validation-for="StudentId" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea asp-for="Content" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Content" class="field-validation-error"></span>
+        </div>
 
-    <button type="submit" class="btn btn-primary">שלח ביקורת</button>
-</form>
+        <div class="mb-3">
+            <label asp-for="VisitDate" class="form-label"></label>
+            <input asp-for="VisitDate" class="form-control" type="date" />
+            <span asp-validation-for="VisitDate" class="field-validation-error"></span>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="IsRecommended" class="form-check-input" type="checkbox" />
+            <label asp-for="IsRecommended" class="form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit">Submit Review</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>
 
 @section Scripts {
     @{

@@ -47,6 +47,43 @@ namespace MyTest.Migrations
                     b.ToTable("HomeTeacher");
                 });
 
+            modelBuilder.Entity("MyTest.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsRecommended")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("SchoolId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("VisitDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Reviews");
+                });
+
             modelBuilder.Entity("MyTest.Models.School", b =>
                 {
                     b.Property<int>("SchoolId")
@@ -83,7 +120,7 @@ namespace MyTest.Migrations
                     b.Property<int>("GradeLevel")
                         .HasColumnType("int");
 
-                    b.Property<int>("HomeTeacherId")
+                    b.Property<int?>("HomeTeacherId")
                         .HasColumnType("int");
 
                     b.Property<string>("LastName")
@@ -102,45 +139,28 @@ namespace MyTest.Migrations
                     b.ToTable("Student");
                 });
 
-            modelBuilder.Entity("Review", b =>
+            modelBuilder.Entity("MyTest.Models.Review", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                    b.HasOne("MyTest.Models.School", "School")
+                        .WithMany()
+                        .HasForeignKey("SchoolId");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.HasOne("MyTest.Models.Students", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                    b.Navigation("School");
 
-                    b.Property<bool>("IsRecommended")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("Score")
-                        .HasColumnType("int");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("VisitDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("StudentId");
-
-                    b.ToTable("Reviews");
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("MyTest.Models.Students", b =>
                 {
                     b.HasOne("MyTest.Models.HomeTeacher", "HomeTeacher")
                         .WithMany("Students")
-                        .HasForeignKey("HomeTeacherId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("HomeTeacherId");
 
                     b.HasOne("MyTest.Models.School", "School")
                         .WithMany("Students")
@@ -151,17 +171,6 @@ namespace MyTest.Migrations
                     b.Navigation("HomeTeacher");
 
                     b.Navigation("School");
-                });
-
-            modelBuilder.Entity("Review", b =>
-                {
-                    b.HasOne("MyTest.Models.Students", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("MyTest.Models.HomeTeacher", b =>
